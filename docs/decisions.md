@@ -1,6 +1,5 @@
 # Design decisions
 
-Short ADR-style notes. Interviewers tend to ask about these.
 
 ### 1. Put a gateway in front of Ollama instead of calling it directly
 Consumers shouldn't depend on one runtime's API. The gateway is where capacity limits, timeouts, metrics and, later, auth, quotas and model routing live. Moving to vLLM, or adding a hosted fallback, would mean changing one service instead of every consumer.
@@ -24,7 +23,7 @@ Alertmanager re-sends grouped alerts, so dedupe is needed. In-memory is enough f
 An AIOps tool that stays quiet while the platform is broken is worse than no tool. If the gateway call fails, the alert still goes out, with the raw warning events in place of a summary.
 
 ### 8. Fast demo alert rules
-The built-in `KubePodCrashLooping` waits 15 minutes. The demo rules fire within 1–2 minutes so the whole loop can be shown live in an interview.
+The built-in `KubePodCrashLooping` waits 15 minutes. The demo rules fire within 1–2 minutes.
 
 ## Next steps (not built yet)
 - Streaming responses plus a time-to-first-token metric
